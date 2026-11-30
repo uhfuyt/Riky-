@@ -135,9 +135,12 @@ def mdd(navs):
     return float(((navs / np.maximum.accumulate(navs)) - 1).min() * 100)
 
 
-def evaluate(maps, legs, common, min_fee, hold):
+def evaluate(maps, legs, common, min_fee, hold, start_year=None):
+    """start_year: 只统计起点年份 >= 该值的窗口 (用于 OOS 检验)"""
     rets, mds = [], []
     for i in range(0, len(common) - hold, 5):
+        if start_year is not None and common[i][:4] < str(start_year):
+            continue
         r, nav = sim(maps, legs, common, i, hold, min_fee)
         if r is not None:
             rets.append(r)
